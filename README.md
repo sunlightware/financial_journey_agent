@@ -1,6 +1,6 @@
 # Financial Journey Intelligence Agent
 
-A real-time, agentic AI system that ingests streaming customer behavioral signals, maintains stateful journey profiles, and generates next-best-action recommendations for wealth management and annuity advisors.
+A real-time, agentic AI system that ingests streaming customer behavioral signals, maintains stateful journey profiles, and generates next-best-action recommendations for wealth management and fiancial products advisors.
 
 Built to demonstrate production-grade thinking at the intersection of **streaming data engineering**, **RAG**, and **agentic LLM workflows** — applied to a genuine unsolved problem in financial services.
 
@@ -8,7 +8,7 @@ Built to demonstrate production-grade thinking at the intersection of **streamin
 
 ## The Problem
 
-Wealth management and financial prroduct companies have a timing problem. A customer researches products for weeks, completes a quote tool, starts an application — and then abandons it. Nobody contacts them for two days. By then they've moved on.
+Wealth management and financial products companies have a timing problem. A customer researches products for weeks, completes a quote tool, starts an application — and then abandons it. Nobody contacts them for two days. By then they've moved on.
 
 Existing systems either batch-process behavioral data overnight (too slow) or fire alerts on every event (too noisy). What's missing is a stateful, signal-aware layer that understands *where* a customer is in their journey and fires the right action at the right moment.
 
