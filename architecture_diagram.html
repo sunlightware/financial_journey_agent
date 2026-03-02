@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Journey Intelligence Agent — Architecture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:        #080c12;
+    --surface:   #0d1420;
+    --surface2:  #111827;
+    --border:    #1e2d42;
+    --border2:   #243347;
+
+    --kafka:     #f59e0b;
+    --state:     #3b82f6;
+    --rag:       #8b5cf6;
+    --agent:     #10b981;
+    --output:    #ef4444;
+    --data:      #06b6d4;
+    --infra:     #6366f1;
+
+    --kafka-dim:  rgba(245,158,11,0.12);
+    --state-dim:  rgba(59,130,246,0.12);
+    --rag-dim:    rgba(139,92,246,0.12);
+    --agent-dim:  rgba(16,185,129,0.12);
+    --output-dim: rgba(239,68,68,0.12);
+    --data-dim:   rgba(6,182,212,0.12);
+
+    --text:      #e2e8f0;
+    --text2:     #94a3b8;
+    --text3:     #4a5568;
+
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 40px 32px 60px;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 200px;
+    background: radial-gradient(ellipse at center, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--state);
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+  .header h1 {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #f0f6ff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header h1 span { color: var(--state); }
+  .header-sub {
+    font-size: 13px;
+    color: var(--text2);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Layout ── */
+  .diagram {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* ── Layer wrapper ── */
+  .layer {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+  }
+
+  .layer-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 10px;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px 0 0 6px;
+    flex-shrink: 0;
+  }
+
+  .layer-content {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid transparent;
+    border-left: none;
+    position: relative;
+  }
+
+  /* Layer color schemes */
+  .layer-data    .layer-label { background: rgba(6,182,212,0.15); color: var(--data); }
+  .layer-data    .layer-content { background: rgba(6,182,212,0.04); border-color: rgba(6,182,212,0.15); }
+
+  .layer-stream  .layer-label { background: rgba(245,158,11,0.15); color: var(--kafka); }
+  .layer-stream  .layer-content { background: rgba(245,158,11,0.04); border-color: rgba(245,158,11,0.15); }
+
+  .layer-state   .layer-label { background: rgba(59,130,246,0.15); color: var(--state); }
+  .layer-state   .layer-content { background: rgba(59,130,246,0.04); border-color: rgba(59,130,246,0.15); }
+
+  .layer-rag     .layer-label { background: rgba(139,92,246,0.15); color: var(--rag); }
+  .layer-rag     .layer-content { background: rgba(139,92,246,0.04); border-color: rgba(139,92,246,0.15); }
+
+  .layer-agent   .layer-label { background: rgba(16,185,129,0.15); color: var(--agent); }
+  .layer-agent   .layer-content { background: rgba(16,185,129,0.04); border-color: rgba(16,185,129,0.15); }
+
+  .layer-output  .layer-label { background: rgba(239,68,68,0.15); color: var(--output); }
+  .layer-output  .layer-content { background: rgba(239,68,68,0.04); border-color: rgba(239,68,68,0.15); }
+
+  /* ── Block (node) ── */
+  .block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .block:hover {
+    border-color: var(--border2);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    z-index: 2;
+  }
+  .block-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .block-title .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .block-desc {
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .block-file {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    margin-top: 8px;
+    padding: 3px 7px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .block-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Color dot + tag variants */
+  .c-data   .dot, .c-data   { color: var(--data);   }
+  .c-kafka  .dot, .c-kafka  { color: var(--kafka);  }
+  .c-state  .dot, .c-state  { color: var(--state);  }
+  .c-rag    .dot, .c-rag    { color: var(--rag);    }
+  .c-agent  .dot, .c-agent  { color: var(--agent);  }
+  .c-output .dot, .c-output { color: var(--output); }
+  .c-infra  .dot, .c-infra  { color: var(--infra);  }
+
+  .tag.c-data   { background: var(--data-dim);   }
+  .tag.c-kafka  { background: var(--kafka-dim);  }
+  .tag.c-state  { background: var(--state-dim);  }
+  .tag.c-rag    { background: var(--rag-dim);    }
+  .tag.c-agent  { background: var(--agent-dim);  }
+  .tag.c-output { background: var(--output-dim); }
+
+  /* Block accent bars */
+  .block.c-data   { border-top: 2px solid var(--data); }
+  .block.c-kafka  { border-top: 2px solid var(--kafka); }
+  .block.c-state  { border-top: 2px solid var(--state); }
+  .block.c-rag    { border-top: 2px solid var(--rag); }
+  .block.c-agent  { border-top: 2px solid var(--agent); }
+  .block.c-output { border-top: 2px solid var(--output); }
+  .block.c-infra  { border-top: 2px solid var(--infra); }
+
+  /* ── Arrow connector ── */
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 0 2px 32px;
+    gap: 0;
+  }
+  .arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+  }
+  .arrow-line {
+    width: 1px;
+    height: 22px;
+    background: linear-gradient(to bottom, transparent, var(--border2), transparent);
+    position: relative;
+  }
+  .arrow-line::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--border2);
+    border-bottom: none;
+  }
+  .arrow-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* ── Flow connector (full width) ── */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    margin: 0 0 0 32px;
+    gap: 10px;
+    padding: 4px 16px;
+  }
+  .flow-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border2), transparent);
+    position: relative;
+  }
+  .flow-line::after {
+    content: '▶';
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    font-size: 8px;
+    color: var(--border2);
+  }
+  .flow-text {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  /* ── Divider row ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 8px 32px;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .divider-text {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── Wide block spanning full row ── */
+  .block-wide {
+    width: 100%;
+  }
+
+  /* ── Schema block (code-like) ── */
+  .schema {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text2);
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+  .schema .key   { color: var(--state); }
+  .schema .val   { color: var(--kafka); }
+  .schema .str   { color: var(--agent); }
+  .schema .cmt   { color: var(--text3); }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 32px 0 0 32px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text2);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Production note ── */
+  .prod-note {
+    margin: 6px 0 0 32px;
+    padding: 12px 16px;
+    background: rgba(99,102,241,0.07);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .prod-note strong {
+    color: var(--infra);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* ── Trigger badge ── */
+  .trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .trigger-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 6px 8px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+  .trigger-icon {
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .trigger-name {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--state);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .trigger-desc {
+    font-size: 9px;
+    color: var(--text2);
+    line-height: 1.4;
+    margin-top: 1px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    body { padding: 24px 16px 40px; }
+    .layer-content { flex-wrap: wrap; }
+    .block { min-width: calc(50% - 5px); }
+  }
+  @media (max-width: 600px) {
+    .block { min-width: 100%; }
+    .layer-label { display: none; }
+    .layer-content { border-radius: 8px; border-left: 1px solid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════ HEADER ══ -->
+<div class="header">
+  <div class="header-eyebrow">System Architecture · v1.0</div>
+  <h1>Real-Time <span>Financial Journey</span> Intelligence Agent</h1>
+  <div class="header-sub">Streaming · Stateful State Machine · RAG · Agentic LLM · Next-Best-Action</div>
+</div>
+
+<div class="diagram">
+
+  <!-- ══════════════════════════ LAYER 0: DATA SOURCES ══ -->
+  <div class="layer layer-data">
+    <div class="layer-label">Data Sources</div>
+    <div class="layer-content">
+
+      <div class="block c-data">
+        <div class="block-title c-data"><span class="dot" style="background:var(--data)"></span>Customer Profiles</div>
+        <div class="block-desc">500 synthetic customers. Segment (pre-retirement, near-retirement, accumulation), risk profile, investable assets, life events, channel preference.</div>
+        <div class="block-tags">
+          <span class="tag c-data">customers.json</span>
+          <span class="tag c-data">500 records</span>
+        </div>
+        <div class="block-file">generate_customers.py</div>
+      </div>
+
+      <div class="block c-data">
+        <div class="block-title c-data"><span class="dot" style="background:var(--data)"></span>Behavioral Event Stream</div>
+        <div class="block-desc">7,472 events across 8 types: page_view, quote_tool_interaction, document_download, calculator_used, support_chat, advisor_interaction, email_engagement, application_event.</div>
+        <div class="block-tags">
+          <span class="tag c-data">events.jsonl</span>
+          <span class="tag c-data">Kafka-compatible</span>
+        </div>
+        <div class="block-file">generate_events.py</div>
+      </div>
+
+      <div class="block c-rag">
+        <div class="block-title c-rag"><span class="dot" style="background:var(--rag)"></span>Product Knowledge Base</div>
+        <div class="block-desc">15 domain documents: product sheets (fixed annuity, income annuity, CD, wealth mgmt), advisor playbooks by segment, objection handling, journey stage guides, compliance notes.</div>
+        <div class="block-tags">
+          <span class="tag c-rag">knowledge_base.jsonl</span>
+          <span class="tag c-rag">15 docs · RAG source</span>
+        </div>
+        <div class="block-file">generate_knowledge_base.py</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-row">
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">events.jsonl (Kafka topic simulation)</div></div>
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label" style="opacity:0">·</div></div>
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">embed → vector store on init</div></div>
+  </div>
+
+  <!-- ══════════════════════════ LAYER 1: INGESTION ══ -->
+  <div class="layer layer-stream">
+    <div class="layer-label">Stream Ingestion</div>
+    <div class="layer-content">
+
+      <div class="block c-kafka" style="flex:1.4">
+        <div class="block-title c-kafka"><span class="dot" style="background:var(--kafka)"></span>Kafka Topic Simulation</div>
+        <div class="block-desc">Reads events.jsonl in timestamp order — identical message contract to a live Kafka consumer. Partition key: <code style="color:var(--kafka);font-size:10px">customer_id</code>. One JSON message per line, millisecond timestamps.</div>
+        <div class="schema">
+<span class="cmt">// Kafka message schema (events.jsonl)</span>
+{
+  <span class="key">"event_id"</span>:      <span class="str">"uuid-v4"</span>,
+  <span class="key">"customer_id"</span>:   <span class="str">"uuid-v4"</span>,      <span class="cmt">// partition key</span>
+  <span class="key">"session_id"</span>:    <span class="str">"8char-hex"</span>,
+  <span class="key">"timestamp"</span>:     <span class="str">"ISO-8601-UTC"</span>,
+  <span class="key">"event_type"</span>:    <span class="str">"page_view | quote_tool..."</span>,
+  <span class="key">"channel"</span>:       <span class="str">"web | mobile | advisor..."</span>,
+  <span class="key">"...payload"</span>:    <span class="cmt">// event-type-specific fields</span>
+}
+        </div>
+        <div class="block-tags">
+          <span class="tag c-kafka">topic: customer-journey-events</span>
+          <span class="tag c-kafka">8 event types</span>
+          <span class="tag c-kafka">JSON · UTF-8</span>
+        </div>
+      </div>
+
+      <div class="block c-kafka" style="flex:1">
+        <div class="block-title c-kafka"><span class="dot" style="background:var(--kafka)"></span>Stream Consumer</div>
+        <div class="block-desc">Consumes events in timestamp order. Routes each event by <code style="color:var(--kafka);font-size:10px">customer_id</code> to the correct state object. Tracks progress and fires agent only when trigger conditions are met — not on every event.</div>
+        <div class="block-tags">
+          <span class="tag c-kafka">2,000 events / run</span>
+          <span class="tag c-kafka">126 customers</span>
+          <span class="tag c-kafka">signal-gated agent</span>
+        </div>
+        <div class="block-file">stream_consumer.py → StreamConsumer</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-row">
+    <div class="arrow-col" style="flex:1.4"><div class="arrow-line"></div><div class="arrow-label">each event → keyed by customer_id</div></div>
+    <div class="arrow-col" style="flex:1"><div class="arrow-line"></div><div class="arrow-label">state lookup / init</div></div>
+  </div>
+
+  <!-- ══════════════════════════ LAYER 2: STATE MACHINE ══ -->
+  <div class="layer layer-state">
+    <div class="layer-label">State Machine</div>
+    <div class="layer-content">
+
+      <div class="block c-state" style="flex:1.1">
+        <div class="block-title c-state"><span class="dot" style="background:var(--state)"></span>CustomerJourneyState</div>
+        <div class="block-desc">Per-customer stateful dataclass. Updated incrementally on each event. Maintains: intent scores per product, engagement counters, session tracking, recency signals, channel history, active triggers. Designed for Flink <code style="color:var(--state);font-size:10px">KeyedStream</code> or Spark <code style="color:var(--state);font-size:10px">flatMapGroupsWithState</code>.</div>
+        <div class="schema">
+<span class="cmt">// Key state fields</span>
+<span class="key">customer_id</span>:         uuid
+<span class="key">current_stage</span>:       awareness → consideration → intent → decision → post_purchase
+<span class="key">intent_scores</span>:       { product: float }   <span class="cmt">// cumulative weighted score</span>
+<span class="key">total_events</span>:        int
+<span class="key">channels_7d</span>:         set[str]
+<span class="key">active_triggers</span>:     list[str]
+<span class="key">recent_events</span>:       list[-10:]
+        </div>
+        <div class="block-file">journey_state.py → CustomerJourneyState</div>
+      </div>
+
+      <div class="block c-state" style="flex:1">
+        <div class="block-title c-state"><span class="dot" style="background:var(--state)"></span>Intent Scoring Engine</div>
+        <div class="block-desc">Weighted signal accumulation per product. Each event type carries a base intent weight, amplified by sub-signals (quote status, document depth, email engagement). Stage is inferred from cumulative intent crossing thresholds.</div>
+        <div class="schema">
+<span class="cmt">// Intent weights by event type</span>
+<span class="key">application_event</span>:      <span class="val">1.00</span>
+<span class="key">quote_tool_interaction</span>: <span class="val">0.75</span>  × status amplifier
+<span class="key">advisor_interaction</span>:    <span class="val">0.70</span>
+<span class="key">document_download</span>:      <span class="val">0.50</span>  × intent_signal_strength
+<span class="key">calculator_used</span>:        <span class="val">0.45</span>  × result_saved bonus
+<span class="key">support_chat</span>:           <span class="val">0.30</span>  × escalation bonus
+<span class="key">page_view</span>:              <span class="val">0.10</span>
+<span class="key">email_engagement</span>:       <span class="val">0.08</span>  × click amplifier
+        </div>
+        <div class="block-file">journey_state.py → update_state()</div>
+      </div>
+
+      <div class="block c-state" style="flex:1">
+        <div class="block-title c-state"><span class="dot" style="background:var(--state)"></span>Stage Inference + Trigger Gate</div>
+        <div class="block-desc">Stage thresholds on cumulative intent. Trigger conditions gate agent calls — only meaningful signal changes fire the LLM. Results: 852 agent calls from 2,000 events across 126 customers.</div>
+        <div class="schema">
+<span class="cmt">// Stage thresholds (total intent score)</span>
+<span class="key">awareness</span>:      <span class="val">≥ 0.0</span>
+<span class="key">consideration</span>:  <span class="val">≥ 1.5</span>
+<span class="key">intent</span>:         <span class="val">≥ 4.0</span>
+<span class="key">decision</span>:       <span class="val">≥ 8.0</span>
+<span class="key">post_purchase</span>:  <span class="val">≥ 12.0</span>
+        </div>
+        <div class="block-file">journey_state.py → should_trigger_agent()</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Triggers detail row ── -->
+  <div style="margin: 4px 0 4px 32px; padding: 12px 16px; background: var(--state-dim); border: 1px solid rgba(59,130,246,0.15); border-radius: 0 8px 8px 0;">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:600;color:var(--state);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Agent Trigger Conditions</div>
+    <div class="trigger-grid">
+      <div class="trigger-item"><div class="trigger-icon">🚨</div><div><div class="trigger-name">application_abandoned</div><div class="trigger-desc">App started but abandoned — immediate (1hr) outreach</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">✅</div><div><div class="trigger-name">quote_completed</div><div class="trigger-desc">Quote tool finished — same-day advisor outreach</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">📅</div><div><div class="trigger-name">advisor_meeting_done</div><div class="trigger-desc">Meeting completed — proposal/follow-up generation</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">📈</div><div><div class="trigger-name">stage_advanced</div><div class="trigger-desc">Customer moved to new journey stage</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">⚡</div><div><div class="trigger-name">high_intent_spike</div><div class="trigger-desc">Intent score jumped &gt;2.0 in single session</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">📡</div><div><div class="trigger-name">multi_channel_spike</div><div class="trigger-desc">3+ channels engaged in 7-day window</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">🏠</div><div><div class="trigger-name">life_event_detected</div><div class="trigger-desc">Life event trigger + rising engagement</div></div></div>
+      <div class="trigger-item"><div class="trigger-icon">💤</div><div><div class="trigger-name">re_engagement_window</div><div class="trigger-desc">No activity 14+ days — re-engagement opportunity</div></div></div>
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-row">
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">trigger fired → state_to_context_dict()</div></div>
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">same state → build_retrieval_query()</div></div>
+  </div>
+
+  <!-- ══════════════════════════ LAYER 3: RAG ══ -->
+  <div class="layer layer-rag">
+    <div class="layer-label">RAG Layer</div>
+    <div class="layer-content">
+
+      <div class="block c-rag" style="flex:1">
+        <div class="block-title c-rag"><span class="dot" style="background:var(--rag)"></span>Query Builder</div>
+        <div class="block-desc">Constructs a rich retrieval query from customer state. Encodes segment, stage, product interest, triggers, engagement depth, channel preference, and recent event sequence into a single dense query string.</div>
+        <div class="schema" style="font-size:9.5px">
+<span class="cmt">// Example query for a decision-stage customer</span>
+<span class="str">"near_retirement | stage: decision | product: income_annuity
+ | risk: conservative | age: 68 | life_event: recent_retirement
+ | triggers: quote_completed, advisor_meeting_done
+ | 3x calculator · 2x doc download · quote completed
+ | channel: advisor_primary"</span>
+        </div>
+        <div class="block-file">rag_retriever.py → build_retrieval_query()</div>
+      </div>
+
+      <div class="block c-rag" style="flex:1">
+        <div class="block-title c-rag"><span class="dot" style="background:var(--rag)"></span>TF-IDF Retriever</div>
+        <div class="block-desc">Local retrieval using TF-IDF with bigrams + cosine similarity. Initialized once at startup, retrieves in &lt;5ms. Optional product filter for domain-scoped retrieval. Clean swap points for OpenAI or Anthropic embedding API + vector store (ChromaDB, Pinecone, pgvector).</div>
+        <div class="block-tags">
+          <span class="tag c-rag">TF-IDF · bigrams</span>
+          <span class="tag c-rag">cosine similarity</span>
+          <span class="tag c-rag">top-k=4 docs</span>
+        </div>
+        <div class="block-file">rag_retriever.py → RAGRetriever</div>
+      </div>
+
+      <div class="block c-rag" style="flex:1">
+        <div class="block-title c-rag"><span class="dot" style="background:var(--rag)"></span>Retrieved Context</div>
+        <div class="block-desc">Top-4 relevant documents formatted as a structured context block injected into the agent prompt. Truncated to 700 chars each to respect context window limits. Includes relevance scores for explainability.</div>
+        <div class="block-tags">
+          <span class="tag c-rag">product_sheet</span>
+          <span class="tag c-rag">advisor_playbook</span>
+          <span class="tag c-rag">objection_handling</span>
+          <span class="tag c-rag">journey_stage_guide</span>
+          <span class="tag c-rag">compliance</span>
+        </div>
+        <div class="block-file">rag_retriever.py → format_retrieved_docs()</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-row">
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">customer state context</div></div>
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">retrieved KB context</div></div>
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">trigger condition</div></div>
+  </div>
+
+  <!-- ══════════════════════════ LAYER 4: AGENT ══ -->
+  <div class="layer layer-agent">
+    <div class="layer-label">LLM Agent</div>
+    <div class="layer-content">
+
+      <div class="block c-agent" style="flex:1.2">
+        <div class="block-title c-agent"><span class="dot" style="background:var(--agent)"></span>Prompt Builder</div>
+        <div class="block-desc">Constructs a structured multi-section prompt: system context (finserv expertise, compliance guardrails), customer state dump (all signals, engagement history, recent events), trigger that fired, and full retrieved KB context. Forces JSON output schema.</div>
+        <div class="schema" style="font-size:9.5px">
+<span class="cmt">// Prompt sections</span>
+<span class="key">SYSTEM</span>:   finserv domain expertise + compliance rules
+<span class="key">USER</span>:
+  ├─ <span class="val">CUSTOMER JOURNEY STATE</span>   (full state dict)
+  ├─ <span class="val">TRIGGER</span>                   (what fired this call)
+  ├─ <span class="val">RETRIEVED KB CONTEXT</span>      (top-4 docs · 700c each)
+  └─ <span class="val">OUTPUT SCHEMA</span>            (strict JSON structure)
+        </div>
+        <div class="block-file">agent.py → build_agent_prompt()</div>
+      </div>
+
+      <div class="block c-agent" style="flex:1">
+        <div class="block-title c-agent"><span class="dot" style="background:var(--agent)"></span>LLM API</div>
+        <div class="block-desc">Anthropic Claude (primary) or OpenAI GPT-4o (alternate). Mock mode for zero-cost local development. Configured via env var. Swap between providers without touching agent logic.</div>
+        <div class="schema" style="font-size:9.5px">
+<span class="cmt">// Provider config</span>
+<span class="key">ANTHROPIC</span>:  claude-opus-4-6
+<span class="key">OPENAI</span>:     gpt-4o
+<span class="key">MOCK</span>:       deterministic · no cost
+<span class="key">max_tokens</span>: 1,200
+<span class="key">output</span>:     strict JSON only
+        </div>
+        <div class="block-tags">
+          <span class="tag c-agent">USE_MOCK_LLM toggle</span>
+          <span class="tag c-agent">ANTHROPIC_API_KEY env</span>
+        </div>
+        <div class="block-file">agent.py → call_anthropic() / call_openai()</div>
+      </div>
+
+      <div class="block c-agent" style="flex:1">
+        <div class="block-title c-agent"><span class="dot" style="background:var(--agent)"></span>Response Parser</div>
+        <div class="block-desc">Parses and validates JSON response. Strips markdown fences if present. Attaches metadata: customer_id, trigger, stage, docs used, LLM mode. Handles parse failures gracefully with compliance flag escalation.</div>
+        <div class="schema" style="font-size:9.5px">
+<span class="cmt">// Output schema fields</span>
+<span class="key">recommended_action</span>:  string
+<span class="key">action_type</span>:         advisor_outreach | email_campaign...
+<span class="key">target_channel</span>:      advisor_call | platform_email...
+<span class="key">urgency</span>:             immediate | same_day | within_48h...
+<span class="key">primary_product</span>:     string
+<span class="key">message_draft</span>:       { subject, body }
+<span class="key">advisor_briefing</span>:    string
+<span class="key">reasoning</span>:           string
+<span class="key">compliance_flag</span>:     none | review_required | dnd
+<span class="key">watch_for_next</span>:      string
+        </div>
+        <div class="block-file">agent.py → FinancialJourneyAgent.recommend()</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-row">
+    <div class="arrow-col"><div class="arrow-line"></div><div class="arrow-label">structured recommendation JSON</div></div>
+  </div>
+
+  <!-- ══════════════════════════ LAYER 5: OUTPUT ══ -->
+  <div class="layer layer-output">
+    <div class="layer-label">Output Layer</div>
+    <div class="layer-content">
+
+      <div class="block c-output">
+        <div class="block-title c-output"><span class="dot" style="background:var(--output)"></span>Advisor Briefing</div>
+        <div class="block-desc">2–3 sentence brief for the human advisor: what signals fired, what the customer has been doing, how to lead the conversation. Human-in-the-loop — AI augments, doesn't replace.</div>
+        <div class="block-tags"><span class="tag c-output">human-in-loop</span><span class="tag c-output">advisor_call · advisor_email</span></div>
+      </div>
+
+      <div class="block c-output">
+        <div class="block-title c-output"><span class="dot" style="background:var(--output)"></span>Message Draft</div>
+        <div class="block-desc">Ready-to-send (or review-then-send) outreach copy. Personalized to customer segment, stage, product interest, and channel preference. Compliant — no rate guarantees, no pressure language.</div>
+        <div class="block-tags"><span class="tag c-output">≤150 words</span><span class="tag c-output">subject + body</span><span class="tag c-output">channel-calibrated</span></div>
+      </div>
+
+      <div class="block c-output">
+        <div class="block-title c-output"><span class="dot" style="background:var(--output)"></span>Next-Best-Action</div>
+        <div class="block-desc">Structured action: type (advisor_outreach, email_campaign, content_serve, application_assist), channel, urgency tier, primary product. Actionable without interpretation — system or advisor can execute directly.</div>
+        <div class="block-tags"><span class="tag c-output">urgency-tiered</span><span class="tag c-output">4 action types</span><span class="tag c-output">6 channel options</span></div>
+      </div>
+
+      <div class="block c-output">
+        <div class="block-title c-output"><span class="dot" style="background:var(--output)"></span>Output Stream</div>
+        <div class="block-desc">Recommendations written as JSONL — one record per line — ready to consume by a downstream system: CRM, advisor dashboard, campaign orchestrator, or audit log. Full provenance: which docs were retrieved, what trigger fired, what stage the customer is in.</div>
+        <div class="block-tags">
+          <span class="tag c-output">recommendations.jsonl</span>
+          <span class="tag c-output">852 recs / 2k events</span>
+          <span class="tag c-output">full provenance</span>
+        </div>
+        <div class="block-file">stream_consumer.py → output_path</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ PRODUCTION MAPPING ══ -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Production Mapping</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div style="margin: 0 0 0 32px;">
+    <div class="layer-content" style="background: rgba(99,102,241,0.05); border: 1px solid rgba(99,102,241,0.18); border-radius: 8px; flex-wrap: wrap; gap: 10px; padding: 16px;">
+
+      <div class="block c-infra" style="flex: 1; min-width: 180px;">
+        <div class="block-title c-infra"><span class="dot" style="background:var(--infra)"></span>Stream Layer → Kafka</div>
+        <div class="block-desc">events.jsonl → Apache Kafka topic. Consumer → Kafka Streams application. Partition by customer_id for ordered per-customer processing.</div>
+        <div class="block-tags"><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Apache Kafka</span><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Kafka Streams</span></div>
+      </div>
+
+      <div class="block c-infra" style="flex: 1; min-width: 180px;">
+        <div class="block-title c-infra"><span class="dot" style="background:var(--infra)"></span>State Store → Flink / Spark</div>
+        <div class="block-desc">CustomerJourneyState → Flink KeyedStream state backend (RocksDB). update_state() → ProcessFunction.processElement(). Horizontally scalable.</div>
+        <div class="block-tags"><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Apache Flink</span><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Spark Streaming</span></div>
+      </div>
+
+      <div class="block c-infra" style="flex: 1; min-width: 180px;">
+        <div class="block-title c-infra"><span class="dot" style="background:var(--infra)"></span>RAG → Embeddings + Vector DB</div>
+        <div class="block-desc">TF-IDF → OpenAI text-embedding-3-small or Anthropic embeddings. Vector store → ChromaDB (dev) / Pinecone or pgvector (prod). Swap at marked comment in rag_retriever.py.</div>
+        <div class="block-tags"><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Pinecone / pgvector</span><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Embeddings API</span></div>
+      </div>
+
+      <div class="block c-infra" style="flex: 1; min-width: 180px;">
+        <div class="block-title c-infra"><span class="dot" style="background:var(--infra)"></span>Output → CRM / Dashboard</div>
+        <div class="block-desc">recommendations.jsonl → Salesforce / Dynamics CRM via API. Advisor dashboard (Streamlit / React). Audit log → S3 / BigQuery for compliance.</div>
+        <div class="block-tags"><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">Salesforce CRM</span><span class="tag" style="background:rgba(99,102,241,0.15);color:var(--infra)">S3 · BigQuery</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ LEGEND + STATS ══ -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Legend · Run Stats</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div style="display:flex; gap:16px; flex-wrap:wrap; margin-left:32px;">
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--data)"></div>Data Generation Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--kafka)"></div>Stream Ingestion Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--state)"></div>State Machine Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--rag)"></div>RAG Retrieval Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--agent)"></div>LLM Agent Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--output)"></div>Output / Action Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--infra)"></div>Production Equivalents</div>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:center;">
+        <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--data)">500</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px">Customers</div>
+      </div>
+      <div style="padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:center;">
+        <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--kafka)">7,472</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px">Events Generated</div>
+      </div>
+      <div style="padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:center;">
+        <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--state)">274</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px">Stage Transitions</div>
+      </div>
+      <div style="padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:center;">
+        <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--rag)">15</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px">KB Documents</div>
+      </div>
+      <div style="padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:center;">
+        <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--agent)">852</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px">Agent Calls Fired</div>
+      </div>
+      <div style="padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-align:center;">
+        <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--output)">33</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px">Immediate Alerts</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.diagram -->
+
+</body>
+</html>

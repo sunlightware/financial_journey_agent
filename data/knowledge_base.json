@@ -1,0 +1,167 @@
+[
+  {
+    "doc_id": "e0e94ce4-d4c6-4976-972c-255f9d3e7766",
+    "title": "Fixed Annuity Overview",
+    "category": "product_sheet",
+    "product": "fixed_annuity",
+    "segment": null,
+    "stage": null,
+    "content": "A fixed annuity is a contract between a customer and an insurance company.\nThe customer makes a lump-sum payment or series of payments, and the insurer guarantees\na fixed interest rate for a set period \u2014 typically 3, 5, or 7 years.\n\nKey features:\n- Guaranteed interest rate for the contract term\n- Principal protection \u2014 the customer cannot lose their initial deposit\n- Tax-deferred growth during the accumulation phase\n- Penalty-free withdrawal provisions (typically 10% per year after year one)\n- Surrender charges apply if more than the free withdrawal amount is taken early\n\nIdeal for: Customers seeking capital preservation with predictable, guaranteed growth.\nBest suited for pre-retirement and near-retirement segments who want to avoid market volatility.\n\nTypical contract terms: 3, 5, 7, or 10 years\nMinimum investment: Usually $10,000\u2013$25,000\nCurrent rate environment note: In a rising rate environment, shorter terms (3-year) may be preferable\nto allow reinvestment at potentially higher rates. In a declining rate environment, locking in\na longer term (7\u201310 years) captures higher guaranteed yields.\n\nTax treatment: Earnings grow tax-deferred. Withdrawals are taxed as ordinary income. If taken\nbefore age 59\u00bd, a 10% IRS early withdrawal penalty may apply in addition to income tax.",
+    "word_count": 198,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "24497b86-8df9-4833-ad5c-4d65401e1c1d",
+    "title": "Income Annuity (Immediate and Deferred) Overview",
+    "category": "product_sheet",
+    "product": "income_annuity",
+    "segment": null,
+    "stage": null,
+    "content": "An income annuity converts a lump sum into a guaranteed stream of income payments.\nThere are two primary types:\n\nSPIA (Single Premium Immediate Annuity):\n- Payments begin within one month to one year of purchase\n- The customer exchanges a lump sum for lifetime (or period-certain) income\n- Payments are fixed and guaranteed \u2014 the customer cannot outlive them with a life option\n- Suitable for customers at or near retirement who need income now\n\nMYGA / Deferred Income Annuity (DIA):\n- Payments are deferred to a future date (e.g., age 75 or 80)\n- Customer funds the annuity today at a lower cost since payments start later\n- Also called \"longevity insurance\" \u2014 protects against living longer than expected\n- Suitable for pre-retirement customers who want to secure future income while still accumulating\n\nPayout options:\n- Life only: highest payment, stops at death\n- Life with period certain (10 or 20 years): payments continue to beneficiary if customer dies early\n- Joint and survivor: continues at reduced or full rate for surviving spouse\n- Period certain only: payments guaranteed for a fixed period regardless of death\n\nKey positioning insight: Income annuities solve the \"sequence of returns\" risk and longevity risk\nsimultaneously \u2014 two of the biggest fears among near-retirement customers.",
+    "word_count": 211,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "9702ed0a-4038-4725-be0a-c2991c49549c",
+    "title": "CD (Certificate of Deposit) Rate Products",
+    "category": "product_sheet",
+    "product": "cd_rates",
+    "segment": null,
+    "stage": null,
+    "content": "A certificate of deposit (CD) is a savings product that earns a fixed interest rate\nover a specified term. Unlike annuities, CDs are FDIC-insured up to $250,000 per depositor.\n\nKey features:\n- FDIC insured \u2014 zero default risk up to coverage limits\n- Fixed interest rate for the term\n- Typically offered in 3-month, 6-month, 1-year, 2-year, 3-year, and 5-year terms\n- Early withdrawal penalties apply (typically 90\u2013365 days of interest depending on term)\n- Interest is taxable in the year earned (not tax-deferred)\n\nCD Laddering strategy:\nA CD ladder splits the investment across multiple maturity dates (e.g., 1-year, 2-year, 3-year).\nAs each CD matures, proceeds are reinvested at the current rate. This strategy balances\nliquidity with the higher rates typically available on longer terms.\n\nPositioning vs. annuities:\n- CDs offer FDIC insurance; annuities offer insurance company guarantees (not FDIC)\n- CDs have no surrender charge structure; annuities often have surrender charge periods\n- Annuities offer tax-deferred growth; CD interest is taxable annually\n- Annuities can provide lifetime income; CDs cannot\n\nBest suited for: Accumulation-phase customers and conservative pre-retirement customers\nwho prioritize FDIC insurance and liquidity over tax-deferral benefits.",
+    "word_count": 189,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "20c31e58-4f0f-4e75-b616-fa4598991d17",
+    "title": "Wealth Management Services Overview",
+    "category": "product_sheet",
+    "product": "wealth_management",
+    "segment": null,
+    "stage": null,
+    "content": "Wealth management is a comprehensive financial planning and investment management\nservice for clients with significant investable assets (typically $250,000+).\n\nCore services typically include:\n- Investment portfolio management (diversified across asset classes)\n- Financial planning (retirement, estate, tax, insurance)\n- Regular advisor check-ins and portfolio reviews\n- Access to alternative investments (private equity, hedge funds) at higher asset tiers\n- Tax-loss harvesting and tax-efficient portfolio construction\n- Beneficiary and estate planning coordination\n\nFee models:\n- AUM-based fee (typically 0.50%\u20131.25% annually depending on asset level)\n- Flat annual fee (less common)\n- Hybrid fee + planning fee\n\nKey advisor proposition:\nClients with complex situations \u2014 nearing retirement, managing inheritance, business sale proceeds,\nor significant life events \u2014 benefit most from coordinated wealth management. The advisor serves\nas the quarterback of the client's entire financial picture, coordinating with CPAs and estate attorneys.\n\nTechnology differentiator (for AI-enabled firms):\nNext-generation wealth management platforms use AI to automate rebalancing, surface tax optimization\nopportunities, and generate personalized client communications \u2014 allowing advisors to serve\nmore clients at higher quality.",
+    "word_count": 172,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "2233ac51-a818-48eb-a749-9d75fcce6af4",
+    "title": "Advisor Playbook: Engaging Pre-Retirement Customers (Age 50\u201364)",
+    "category": "advisor_playbook",
+    "product": null,
+    "segment": "pre_retirement",
+    "stage": null,
+    "content": "SEGMENT OVERVIEW\nPre-retirement customers (50\u201364) are in peak earning years but approaching the transition.\nThey are often just beginning to think seriously about retirement income, have accumulated\nassets that need protecting, and are highly attuned to market volatility.\n\nPRIMARY FEARS:\n- Outliving their money\n- A market crash just before retirement (sequence of returns risk)\n- Rising healthcare costs in retirement\n- Not having enough guaranteed income to cover fixed expenses\n\nRECOMMENDED OPENING APPROACH:\nDo NOT lead with product. Lead with planning. Ask:\n\"What does your ideal retirement income picture look like in 10 years?\"\n\"What portion of your expenses do you need to be guaranteed vs. flexible?\"\nThis surfaces the need for guaranteed products naturally.\n\nPRODUCT FIT BY SITUATION:\n- Has >$500K, wants to de-risk a portion: Fixed annuity (5\u20137 year) to lock in rates\n- Worried about outliving money: Deferred income annuity (DIA) funded now, income starts at 75\n- Has short-term cash needs + wants guaranteed return: CD ladder (1\u20133 year) + fixed annuity\n- Wants comprehensive plan: Wealth management + annuity allocation\n\nCONVERSATION SIGNALS TO WATCH FOR:\n- \"I'm thinking about retiring in X years\" \u2192 qualification event, high intent\n- \"I don't trust the market right now\" \u2192 fixed annuity or CD positioning\n- \"What happens if I live to 90?\" \u2192 income annuity conversation\n- Recently received inheritance or sold a business \u2192 immediate high-priority outreach",
+    "word_count": 232,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "b1f9310f-3964-4ab7-8dc2-681a76d50af3",
+    "title": "Advisor Playbook: Engaging Near-Retirement Customers (Age 65\u201374)",
+    "category": "advisor_playbook",
+    "product": null,
+    "segment": "near_retirement",
+    "stage": null,
+    "content": "SEGMENT OVERVIEW\nNear-retirement customers (65\u201374) are at or just past the retirement transition. Their primary\nneed has shifted from accumulation to distribution \u2014 how to reliably draw income without\ndepleting assets. This is the highest-value segment for income annuities.\n\nPRIMARY FEARS:\n- Running out of money\n- Cognitive decline affecting financial decisions\n- Healthcare and long-term care costs\n- Leaving a mess for heirs\n\nRECOMMENDED OPENING APPROACH:\n\"Let's map out your income sources \u2014 Social Security, any pension, investment withdrawals.\nThen let's look at the gap between guaranteed income and your fixed monthly expenses. That gap\nis what we want to fill with guaranteed products so your portfolio can stay invested for growth.\"\n\nPRODUCT FIT BY SITUATION:\n- Income gap between SS and expenses: SPIA or income annuity to fill the gap\n- Worried about living too long: DIA starting at age 80 as longevity insurance\n- Complex estate situation: Wealth management + estate planning + annuity allocation\n- Wants full simplicity: SPIA covering all fixed expenses + CD ladder for liquidity\n\nCONVERSATION SIGNALS TO WATCH FOR:\n- Has recently retired or retiring within 6 months \u2192 immediate outreach priority\n- Mentions spouse \u2192 always present joint-and-survivor payout options\n- Asks about required minimum distributions \u2192 RMD-aware annuity positioning\n- Downloads beneficiary options guide \u2192 estate/legacy conversation ready",
+    "word_count": 218,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "59a5e5ee-6c0d-4f6e-bae7-049720f3dccb",
+    "title": "Advisor Playbook: Accumulation-Phase Customers (Age 35\u201349)",
+    "category": "advisor_playbook",
+    "product": null,
+    "segment": "accumulation",
+    "stage": null,
+    "content": "SEGMENT OVERVIEW\nAccumulation-phase customers (35\u201349) are focused on building wealth. They typically have\nhigher risk tolerance, longer time horizons, and are primarily interested in growth.\nHowever, they are also the best targets for establishing long-term relationships that deepen\nas they approach retirement.\n\nPRIMARY GOALS:\n- Growing investments efficiently\n- Building an emergency fund / liquid savings\n- Early retirement planning (setting a foundation)\n- Protecting family (life insurance often comes up here)\n\nRECOMMENDED OPENING APPROACH:\nLead with the comprehensive picture: \"What are you trying to accomplish financially over\nthe next 10 years?\" Focus on goal-setting, not products. The product recommendation follows.\n\nPRODUCT FIT BY SITUATION:\n- Has cash sitting idle in bank: CD rates to park cash at higher yield with safety\n- Maxing retirement accounts, wants additional tax-advantaged vehicle: Fixed deferred annuity\n- HNW, wants actively managed portfolio: Wealth management platform\n- Recently promoted / high income: Tax-optimization strategies + wealth management\n\nRELATIONSHIP STRATEGY:\nThis segment is about planting seeds for the pre-retirement transition. An accumulation\ncustomer who trusts you at 40 will be your most valuable client at 60. Focus on education,\nregular touchpoints, and demonstrating long-term commitment to their financial journey.\n\nDIGITAL ENGAGEMENT:\nThis segment is the most digitally active. Engage via email campaigns, calculators, and\nself-service tools before transitioning to advisor-led conversation.",
+    "word_count": 216,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "969a679a-884c-4a4c-969a-057245dacd62",
+    "title": "Objection Handling: 'Annuities have too many fees'",
+    "category": "objection_handling",
+    "product": "fixed_annuity",
+    "segment": null,
+    "stage": null,
+    "content": "OBJECTION: \"I've heard annuities have too many fees and are too complicated.\"\n\nCONTEXT: This objection usually stems from confusion between different annuity types.\nVariable and indexed annuities often have mortality and expense fees, fund fees, and rider fees.\nFixed annuities, by contrast, are typically fee-free \u2014 the insurance company earns its spread\nby investing your premium at a higher rate than what they guarantee you.\n\nRECOMMENDED RESPONSE:\n\"That's a really common concern, and it's completely valid for some types of annuities. Variable\nannuities can have layers of fees. But fixed annuities work differently \u2014 the rate you see\nis the rate you get. There are no management fees taken out. The company earns the difference\nbetween what they invest your money at and the guaranteed rate they offer you. It's similar in\nconcept to how a bank operates with CDs.\"\n\nFOLLOW-UP CLARIFYING QUESTION:\n\"Have you looked at a specific type of annuity before, or is this a general concern?\"\nThis helps you understand whether the customer has had a negative prior experience\nor is working off second-hand information.",
+    "word_count": 178,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "60fd2018-925b-4003-844c-5fba91d10031",
+    "title": "Objection Handling: 'What if I need the money early?'",
+    "category": "objection_handling",
+    "product": "fixed_annuity",
+    "segment": null,
+    "stage": null,
+    "content": "OBJECTION: \"What happens if I need access to my money before the term is up?\"\n\nCONTEXT: Liquidity concern is the most common objection to fixed annuities. Addressing this\nproactively \u2014 before the customer raises it \u2014 signals professionalism and builds trust.\n\nRECOMMENDED RESPONSE:\n\"Great question to address upfront. Most fixed annuities allow you to withdraw up to 10% of\nyour account value each year without any surrender charges. So if you have $200,000 in a\nfixed annuity, you could access up to $20,000 per year penalty-free. Beyond that, surrender\ncharges do apply in the early years of the contract \u2014 typically declining from around 7\u20138%\nin year one to zero by the end of the term.\n\nFor this reason, we typically recommend only placing money in a fixed annuity that you're\ncomfortable not needing for the full term \u2014 your 'safe money' that you want earning a\nguaranteed return, not your emergency fund.\"\n\nSIZING STRATEGY:\nHelp the customer right-size the annuity allocation. A common approach is to reserve 6\u201312 months\nof living expenses in liquid accounts, then consider annuitizing a portion of remaining assets.",
+    "word_count": 184,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "d4061f2f-6a0e-46b6-b50e-fddc4d6eed5a",
+    "title": "Objection Handling: 'CDs are safer because they're FDIC insured'",
+    "category": "objection_handling",
+    "product": "fixed_annuity",
+    "segment": null,
+    "stage": null,
+    "content": "OBJECTION: \"I'd rather just use CDs \u2014 they're FDIC insured and my money is completely safe.\"\n\nCONTEXT: This is a legitimate and intelligent observation. The response should validate the\nconcern while introducing the state guaranty fund concept and the tax-deferral advantage.\n\nRECOMMENDED RESPONSE:\n\"You're absolutely right that FDIC insurance is a strong protection \u2014 it's one of the most\ntrusted guarantees in financial services. Fixed annuities have a different, but comparable\nprotection mechanism: state insurance guaranty associations. Most states cover between $250,000\nand $500,000 per annuity company per customer if an insurance company fails. It's not identical\nto FDIC, but annuity companies that offer fixed products are heavily regulated and required to\nmaintain specific reserve levels.\n\nThe other key difference worth considering: CD interest is taxable every year, while annuity\nearnings are tax-deferred until withdrawal. Over a 5-year period, that tax deferral can make\na meaningful difference in your effective yield, especially in higher income tax brackets.\nWould it be helpful if I ran a quick comparison showing the after-tax difference?\"\n\nCLOSING MOVE:\nA side-by-side after-tax return comparison is one of the most effective tools to make this\ntangible for the customer.",
+    "word_count": 192,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "4cca1735-e130-43ef-851c-ab6d5a04cefb",
+    "title": "Journey Stage Guide: Awareness",
+    "category": "journey_stage_guide",
+    "product": null,
+    "segment": null,
+    "stage": "awareness",
+    "content": "STAGE DEFINITION\nThe customer has recently begun exploring financial products or retirement planning concepts.\nThey are gathering information, not ready to make decisions. They may not yet fully understand\nthe difference between products or even what they're looking for.\n\nBEHAVIORAL SIGNALS THAT INDICATE THIS STAGE:\n- First website visits via organic search or email campaign\n- Browsing educational/content pages (guides, FAQs, retirement articles)\n- Short page sessions (<2 minutes) with no product page visits\n- No calculator usage or document downloads yet\n- Email open rates low, no link clicks\n\nRECOMMENDED NEXT-BEST ACTIONS:\n1. Serve educational content \u2014 not product pitches. Blog posts, guides, \"how it works\" pages.\n2. Trigger a targeted email sequence (e.g., \"Retirement Planning Basics\" drip)\n3. Surface the retirement income calculator as a low-commitment engagement tool\n4. Do NOT assign an advisor yet \u2014 too early, will feel pushy\n5. Tag for re-engagement if no activity for 14+ days\n\nWHAT NOT TO DO:\n- Do not send direct-response product emails to awareness-stage customers\n- Do not have an advisor reach out cold \u2014 it will cause churn\n- Do not surface pricing or application CTAs",
+    "word_count": 189,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "2a46a285-d247-48f9-aa65-e731c0342269",
+    "title": "Journey Stage Guide: Consideration",
+    "category": "journey_stage_guide",
+    "product": null,
+    "segment": null,
+    "stage": "consideration",
+    "content": "STAGE DEFINITION\nThe customer is actively comparing options and developing preferences. They've moved beyond\ngeneral education and are evaluating specific products or product categories.\n\nBEHAVIORAL SIGNALS THAT INDICATE THIS STAGE:\n- Multiple product page visits across 2+ sessions\n- Calculator usage (retirement income, annuity payout)\n- Document download (brochure, rate sheet)\n- Email link clicks on product-specific campaigns\n- Longer session durations (3\u20138 minutes)\n\nRECOMMENDED NEXT-BEST ACTIONS:\n1. Send personalized product comparison content based on pages visited\n2. Surface rate lock or limited-time rate alerts if relevant\n3. Introduce a soft advisor CTA: \"Speak with a specialist \u2014 no obligation\"\n4. Use retargeting to re-engage if customer goes quiet for 7+ days\n5. If advisor not yet assigned, flag to team for optional warm outreach\n\nTRANSITION SIGNAL TO INTENT:\n- Quote tool initiated\n- Same product page visited 3+ times\n- Rate sheet downloaded within 24 hours of calculator use\n- Support chat initiated about a specific product",
+    "word_count": 158,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "bc069996-4f1a-4c18-93a4-c129dc6d65dd",
+    "title": "Journey Stage Guide: Intent",
+    "category": "journey_stage_guide",
+    "product": null,
+    "segment": null,
+    "stage": "intent",
+    "content": "STAGE DEFINITION\nThe customer has identified a preferred product and is moving toward a decision. They are\nevaluating logistics: how much to invest, when to start, what the process looks like.\n\nBEHAVIORAL SIGNALS THAT INDICATE THIS STAGE:\n- Quote tool started (even if not completed)\n- Multiple rate sheet or disclosure document downloads\n- Support chat with a product-specific question\n- Advisor meeting scheduled\n- Calculator used multiple times with similar inputs\n\nRECOMMENDED NEXT-BEST ACTIONS:\n1. Assign advisor if not already assigned \u2014 this is the right moment\n2. Advisor outreach: \"I noticed you've been exploring [product] \u2014 I'd love to answer any questions\"\n3. Surface application process overview to reduce friction\n4. Send social proof: testimonials, customer stories relevant to their segment\n5. Create urgency where legitimate (rate changes, limited availability)\n\nCRITICAL: Speed matters at this stage. Research consistently shows that response time is\nthe #1 predictor of conversion in financial services. Customers who receive advisor contact\nwithin 5 minutes of a quote tool initiation convert at dramatically higher rates than those\ncontacted hours later.\n\nTRANSITION SIGNAL TO DECISION:\n- Quote tool completed\n- Application started\n- Advisor meeting completed with proposal sent",
+    "word_count": 194,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "a537e7e7-de1d-4ab1-b4e8-772f35709f73",
+    "title": "Journey Stage Guide: Decision",
+    "category": "journey_stage_guide",
+    "product": null,
+    "segment": null,
+    "stage": "decision",
+    "content": "STAGE DEFINITION\nThe customer is ready to act. They have a clear product preference and are working through\nthe final steps of completing the application or making a commitment.\n\nBEHAVIORAL SIGNALS THAT INDICATE THIS STAGE:\n- Quote tool completed\n- Application started\n- Multiple advisor interactions in a short period\n- Beneficiary options page viewed (planning for the application)\n- Tax treatment page viewed (preparing for purchase decision)\n\nRECOMMENDED NEXT-BEST ACTIONS:\n1. Advisor should be in direct, frequent communication \u2014 do not let momentum stall\n2. Remove friction: proactively send application checklist and required documents list\n3. Address any remaining objections directly (fees, liquidity, surrender charges)\n4. If application was started but abandoned, trigger immediate personal outreach within 1 hour\n5. Ensure compliance disclosures are delivered in the appropriate channel\n\nCOMMON DECISION-STAGE FAILURE MODES:\n- Customer goes quiet after completing a quote \u2192 follow up within 24 hours\n- Application abandonment \u2192 highest-priority re-engagement event in the system\n- Advisor delays in follow-up \u2192 real-time alert to advisor manager if >4 hours with no contact\n\nPOST-DECISION ONBOARDING:\nOnce submitted, transition immediately to onboarding flow. The period between application\nsubmission and account funding is a high-churn risk window. Stay engaged.",
+    "word_count": 199,
+    "created_at": "2025-01-01T00:00:00Z"
+  },
+  {
+    "doc_id": "f3af91a9-5090-4374-9da7-82d1cd99da13",
+    "title": "Compliance Note: Suitability and Best Interest Requirements",
+    "category": "compliance",
+    "product": null,
+    "segment": null,
+    "stage": null,
+    "content": "REGULATORY CONTEXT\nFinancial product recommendations must adhere to the SEC's Regulation Best Interest (Reg BI)\nfor broker-dealers and the fiduciary standard for registered investment advisers (RIAs).\nFor annuity recommendations, the NAIC Model Regulation (and state-level equivalents) requires\na suitability review.\n\nKEY REQUIREMENTS FOR AI-GENERATED RECOMMENDATIONS:\n1. Recommendations must be based on the customer's financial situation, needs, and objectives\n2. The basis for each recommendation must be documentable\n3. Material conflicts of interest must be disclosed\n4. Customers must receive appropriate disclosures before any transaction\n\nWHAT THE AI SYSTEM SHOULD AND SHOULD NOT DO:\n\u2705 Surface relevant product options based on customer profile and journey signals\n\u2705 Generate advisor briefing notes that prompt suitability questions\n\u2705 Flag when a customer profile suggests a recommendation may need additional review\n\u2705 Draft customer communications that are factual and non-misleading\n\u274c Never present AI-generated content as personalized investment advice to end customers\n\u274c Never generate urgency language that could be construed as pressure tactics\n\u274c Never recommend specific dollar amounts without advisor review and documentation\n\u274c Never use language like \"guaranteed returns\" without accurate context\n\nNOTE FOR DEVELOPERS:\nAll customer-facing content generated by this system should be reviewed by a compliance-approved\nhuman before delivery. The AI layer is designed to support advisor decision-making, not replace\nit for regulated recommendations.",
+    "word_count": 215,
+    "created_at": "2025-01-01T00:00:00Z"
+  }
+]
